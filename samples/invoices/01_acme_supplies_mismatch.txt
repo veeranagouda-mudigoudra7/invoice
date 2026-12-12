@@ -1,0 +1,9 @@
+ACME Supplies
+Invoice INV-2041
+Date 2026-11-18
+
+Widgets x 4          40.00
+Cables x 2           15.00
+Tax                   5.50
+
+Total                62.00

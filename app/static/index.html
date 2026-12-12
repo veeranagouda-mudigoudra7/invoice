@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Data Extractor</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="window-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <h1 id="app-title" class="app-title">Invoice Data Extractor</h1>
+        <span id="provider-badge" class="pill pill-muted">Checking engine...</span>
+      </div>
+      <nav class="topbar-nav" aria-label="Primary navigation">
+        <button class="nav-tab active" data-tab="extractor">Extractor</button>
+        <button class="nav-tab" data-tab="samples">15 Samples &amp; Accuracy</button>
+        <button class="nav-tab" data-tab="schema">Schema &amp; Prompt</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: EXTRACTOR (INPUT -> REVIEW) -->
+      <section id="tab-extractor" class="tab-panel active">
+        <!-- INPUT VIEW -->
+        <div id="input-view" class="card-container">
+          <div class="input-grid">
+            <!-- Upload a file -->
+            <div class="panel-box">
+              <div class="panel-label">Upload a file</div>
+              <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop an invoice here">
+                <div class="drop-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <polyline points="9 15 12 12 15 15"/>
+                  </svg>
+                </div>
+                <div class="drop-title">Drop an invoice here</div>
+                <div class="drop-sub">PDF, PNG or JPG</div>
+                <input id="file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt" hidden />
+                <button id="choose-file-btn" type="button" class="btn btn-secondary">Choose file</button>
+                <div id="selected-file-pill" class="selected-file hidden">
+                  <span id="selected-file-name"></span>
+                  <button id="clear-file-btn" type="button" class="icon-clear" title="Remove file">&times;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Or paste invoice text -->
+            <div class="panel-box">
+              <div class="panel-label-row">
+                <span class="panel-label">Or paste invoice text</span>
+                <button id="load-wireframe-example" type="button" class="link-btn">Load example</button>
+              </div>
+              <textarea
+                id="invoice-textarea"
+                class="invoice-textarea"
+                placeholder="ACME Supplies&#10;Invoice INV-2041&#10;Date 2026-11-18&#10;&#10;Widgets x 4   40.00&#10;Cables x 2    15.00&#10;Tax            5.50&#10;Total         62.00"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <div class="action-left">
+              <button id="extract-btn" type="button" class="btn btn-primary">Extract data</button>
+              <span class="action-note">The file is parsed locally first, then sent to the LLM</span>
+            </div>
+            <div class="action-right">
+              <label for="quick-sample-select" class="sr-only">Quick load sample</label>
+              <select id="quick-sample-select" class="select-input">
+                <option value="">Quick-test one of 15 samples...</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="input-error" class="error-banner hidden" role="alert"></div>
+        </div>
+
+        <!-- REVIEW VIEW -->
+        <div id="review-view" class="card-container hidden">
+          <div class="review-toolbar">
+            <button id="back-to-input-btn" type="button" class="btn btn-ghost">&larr; New invoice</button>
+            <div class="review-badges">
+              <span id="review-source-badge" class="pill pill-muted">text</span>
+              <span id="review-method-badge" class="pill pill-muted">local-parser</span>
+              <span id="review-confidence-badge" class="pill pill-success">Confidence: 100%</span>
+            </div>
+          </div>
+
+          <div class="review-grid">
+            <!-- Left: Original invoice -->
+            <div class="panel-box review-pane">
+              <div class="panel-label-row">
+                <span class="panel-label">Original invoice</span>
+                <div id="original-view-toggle" class="segmented hidden">
+                  <button type="button" class="seg-btn active" data-view="preview">Preview</button>
+                  <button type="button" class="seg-btn" data-view="text">Extracted Text</button>
+                </div>
+              </div>
+              <div id="original-preview-container" class="original-box">
+                <pre id="original-raw-text" class="original-text"></pre>
+                <img id="original-image" class="original-image hidden" alt="Uploaded invoice preview" />
+                <iframe id="original-pdf" class="original-pdf hidden" title="Uploaded PDF preview"></iframe>
+              </div>
+            </div>
+
+            <!-- Right: Extracted fields -->
+            <div class="panel-box review-pane">
+              <div class="panel-label-row">
+                <span class="panel-label">Extracted fields</span>
+                <span id="edit-mode-indicator" class="pill pill-accent hidden">Editing</span>
+              </div>
+
+              <!-- Read-only summary view -->
+              <div id="fields-readonly" class="fields-table">
+                <div class="field-row">
+                  <span class="field-key">Vendor</span>
+                  <span id="ro-vendor" class="field-val"></span>
+                </div>
+                <div class="field-row">
+                  <span class="field-key">Invoice no.</span>
+                  <span id="ro-invoice-number" class="field-val"></span>
+                </div>
+                <div class="field-row">
+                  <span class="field-key">Date</span>
+                  <span id="ro-date" class="field-val"></span>
+                </div>
+                <div class="field-row">
+                  <span class="field-key">Line items</span>
+                  <span id="ro-items-summary" class="field-val"></span>
+                </div>
+                <div id="ro-items-list" class="line-items-preview"></div>
+                <div class="field-row">
+                  <span class="field-key">Subtotal</span>
+                  <span id="ro-subtotal" class="field-val"></span>
+                </div>
+                <div class="field-row">
+                  <span class="field-key">Tax</span>
+                  <span id="ro-tax" class="field-val"></span>
+                </div>
+                <div class="field-row field-row-total">
+                  <span class="field-key">Total</span>
+                  <span id="ro-total" class="field-val"></span>
+                </div>
+              </div>
+
+              <!-- Editable form view -->
+              <div id="fields-editable" class="fields-edit hidden">
+                <div class="edit-grid">
+                  <label class="edit-field">
+                    <span>Vendor</span>
+                    <input id="ed-vendor" type="text" />
+                  </label>
+                  <label class="edit-field">
+                    <span>Invoice no.</span>
+                    <input id="ed-invoice-number" type="text" />
+                  </label>
+                  <label class="edit-field">
+                    <span>Date (YYYY-MM-DD)</span>
+                    <input id="ed-date" type="text" />
+                  </label>
+                  <label class="edit-field">
+                    <span>Currency</span>
+                    <input id="ed-currency" type="text" maxlength="6" />
+                  </label>
+                  <label class="edit-field">
+                    <span>Subtotal</span>
+                    <input id="ed-subtotal" type="number" step="0.01" />
+                  </label>
+                  <label class="edit-field">
+                    <span>Tax</span>
+                    <input id="ed-tax" type="number" step="0.01" />
+                  </label>
+                  <label class="edit-field">
+                    <span>Total</span>
+                    <input id="ed-total" type="number" step="0.01" />
+                  </label>
+                </div>
+
+                <div class="edit-items-header">
+                  <span>Line items</span>
+                  <button id="add-item-btn" type="button" class="link-btn">+ Add item</button>
+                </div>
+                <div id="ed-items-container" class="ed-items-container"></div>
+              </div>
+
+              <!-- Validation alert box -->
+              <div id="validation-box" class="validation-box">
+                <div id="validation-title" class="validation-title"></div>
+                <div id="validation-sub" class="validation-sub"></div>
+                <ul id="validation-issues-list" class="validation-issues"></ul>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="review-actions">
+                <button id="edit-toggle-btn" type="button" class="btn btn-secondary">Edit fields</button>
+                <button id="export-csv-btn" type="button" class="btn btn-primary">Export CSV</button>
+                <button id="export-json-btn" type="button" class="btn btn-ghost">Export JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 15 SAMPLES & ACCURACY -->
+      <section id="tab-samples" class="tab-panel">
+        <div class="card-container">
+          <div class="samples-header">
+            <div>
+              <h2>15 Varied Sample Invoices &amp; Field Accuracy Benchmark</h2>
+              <p class="muted-text">
+                Covers TXT, PDF, and PNG layouts across USD, EUR, GBP, and INR, including deliberate arithmetic mismatches and missing fields.
+              </p>
+            </div>
+            <button id="run-benchmark-btn" type="button" class="btn btn-primary">Run Accuracy Benchmark</button>
+          </div>
+
+          <div id="benchmark-summary" class="benchmark-summary hidden">
+            <div class="metric-card">
+              <div class="metric-label">Overall Field Accuracy</div>
+              <div id="bm-overall" class="metric-value">--%</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Validation Flagging Accuracy</div>
+              <div id="bm-validation" class="metric-value">--%</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Invoices / Layouts</div>
+              <div id="bm-count" class="metric-value">15 / 15</div>
+            </div>
+            <div class="metric-card metric-card-wide">
+              <div class="metric-label">Per-Field Accuracy</div>
+              <div id="bm-per-field" class="per-field-chips"></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="samples-table">
+              <thead>
+                <tr>
+                  <th>Sample</th>
+                  <th>Format</th>
+                  <th>Layout</th>
+                  <th>Expected</th>
+                  <th>Accuracy</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="samples-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SCHEMA & PROMPT -->
+      <section id="tab-schema" class="tab-panel">
+        <div class="card-container">
+          <h2>Fixed Extraction Prompt &amp; Pydantic JSON Schema</h2>
+          <p class="muted-text">
+            Every uploaded document is parsed locally first (PDF stream extraction or Windows OCR / Tesseract), then structured into this strict schema before rule-based validation.
+          </p>
+          <pre id="prompt-preview-code" class="code-block">Loading prompt...</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

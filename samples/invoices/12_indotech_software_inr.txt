@@ -1,0 +1,11 @@
+From: IndoTech Systems Pvt Ltd
+Invoice Number: IND-2026-411
+Date: 2026-11-25
+Currency: INR
+
+API Integration Sprint        1    15000.00   15000.00
+QA Automation Suite           1     5000.00    5000.00
+
+Subtotal                                      20000.00
+GST                                            3600.00
+Invoice Total                                 23600.00

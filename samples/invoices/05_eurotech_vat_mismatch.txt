@@ -1,0 +1,12 @@
+Billed By: EuroTech GmbH
+Invoice #: EU-77401
+Dated: 03-Dec-2026
+Currency: EUR
+
+Item                        Qty    Unit Price    Amount
+Industrial Sensor Pack       4        EUR 180.00  720.00
+DIN Rail Controller          2        EUR 240.00  480.00
+
+Subtotal                                         1200.00
+VAT                                               240.00
+Grand Total                                      1490.00

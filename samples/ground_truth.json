@@ -1,0 +1,543 @@
+[
+  {
+    "id": "01_acme_supplies_mismatch",
+    "filename": "01_acme_supplies_mismatch.txt",
+    "format": "text",
+    "layout": "Minimalist Plain Memo (Deliberate Total Mismatch)",
+    "expected_valid": false,
+    "expected_needs_review": true,
+    "expected_error_codes": [
+      "TOTAL_MISMATCH"
+    ],
+    "ground_truth": {
+      "vendor": "ACME Supplies",
+      "invoice_number": "INV-2041",
+      "date": "2026-11-18",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Widgets x 4",
+          "quantity": 4.0,
+          "unit_price": null,
+          "amount": 40.0
+        },
+        {
+          "description": "Cables x 2",
+          "quantity": 2.0,
+          "unit_price": null,
+          "amount": 15.0
+        }
+      ],
+      "subtotal": null,
+      "tax": 5.5,
+      "total": 62.0
+    }
+  },
+  {
+    "id": "02_northstar_cloud_saas",
+    "filename": "02_northstar_cloud_saas.pdf",
+    "format": "pdf",
+    "layout": "Pipe-Delimited SaaS Billing PDF",
+    "expected_valid": true,
+    "expected_needs_review": false,
+    "expected_error_codes": [],
+    "ground_truth": {
+      "vendor": "NorthStar Cloud Inc.",
+      "invoice_number": "NSC-88412",
+      "date": "2026-11-01",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Compute Cluster Pro",
+          "quantity": 3.0,
+          "unit_price": 120.0,
+          "amount": 360.0
+        },
+        {
+          "description": "Managed Postgres 50GB",
+          "quantity": 1.0,
+          "unit_price": 85.0,
+          "amount": 85.0
+        },
+        {
+          "description": "Object Storage 2TB",
+          "quantity": 2.0,
+          "unit_price": 22.5,
+          "amount": 45.0
+        }
+      ],
+      "subtotal": 490.0,
+      "tax": 39.2,
+      "total": 529.2
+    }
+  },
+  {
+    "id": "03_bistro_pos_receipt",
+    "filename": "03_bistro_pos_receipt.png",
+    "format": "image",
+    "layout": "Thermal POS Retail Receipt PNG",
+    "expected_valid": true,
+    "expected_needs_review": false,
+    "expected_error_codes": [],
+    "ground_truth": {
+      "vendor": "Copper Kettle Bistro",
+      "invoice_number": "R-45091",
+      "date": "2026-11-12",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Espresso Latte",
+          "quantity": 2.0,
+          "unit_price": 4.5,
+          "amount": 9.0
+        },
+        {
+          "description": "Almond Croissant",
+          "quantity": 1.0,
+          "unit_price": 4.25,
+          "amount": 4.25
+        },
+        {
+          "description": "Sparkling Water",
+          "quantity": 3.0,
+          "unit_price": 2.5,
+          "amount": 7.5
+        }
+      ],
+      "subtotal": 20.75,
+      "tax": 1.66,
+      "total": 22.41
+    }
+  },
+  {
+    "id": "04_apex_consulting_hours",
+    "filename": "04_apex_consulting_hours.pdf",
+    "format": "pdf",
+    "layout": "Consulting Timesheet PDF (MM/DD/YYYY)",
+    "expected_valid": true,
+    "expected_needs_review": false,
+    "expected_error_codes": [],
+    "ground_truth": {
+      "vendor": "Apex Advisory Partners",
+      "invoice_number": "APX-2026-09",
+      "date": "2026-11-04",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Frontend Architecture",
+          "quantity": 12.0,
+          "unit_price": 125.0,
+          "amount": 1500.0
+        },
+        {
+          "description": "API Security Audit",
+          "quantity": 6.0,
+          "unit_price": 150.0,
+          "amount": 900.0
+        },
+        {
+          "description": "Documentation Handoff",
+          "quantity": 4.0,
+          "unit_price": 90.0,
+          "amount": 360.0
+        }
+      ],
+      "subtotal": 2760.0,
+      "tax": 0.0,
+      "total": 2760.0
+    }
+  },
+  {
+    "id": "05_eurotech_vat_mismatch",
+    "filename": "05_eurotech_vat_mismatch.txt",
+    "format": "text",
+    "layout": "European EUR VAT Invoice (Deliberate Total Mismatch)",
+    "expected_valid": false,
+    "expected_needs_review": true,
+    "expected_error_codes": [
+      "TOTAL_MISMATCH"
+    ],
+    "ground_truth": {
+      "vendor": "EuroTech GmbH",
+      "invoice_number": "EU-77401",
+      "date": "2026-12-03",
+      "currency": "EUR",
+      "line_items": [
+        {
+          "description": "Industrial Sensor Pack",
+          "quantity": 4.0,
+          "unit_price": 180.0,
+          "amount": 720.0
+        },
+        {
+          "description": "DIN Rail Controller",
+          "quantity": 2.0,
+          "unit_price": 240.0,
+          "amount": 480.0
+        }
+      ],
+      "subtotal": 1200.0,
+      "tax": 240.0,
+      "total": 1490.0
+    }
+  },
+  {
+    "id": "06_metro_office_supply",
+    "filename": "06_metro_office_supply.png",
+    "format": "image",
+    "layout": "Corporate Multi-Column Supply Invoice PNG",
+    "expected_valid": true,
+    "expected_needs_review": false,
+    "expected_error_codes": [],
+    "ground_truth": {
+      "vendor": "Metro Office Depot",
+      "invoice_number": "MOD-3190",
+      "date": "2026-10-28",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Ergonomic Desk Chair",
+          "quantity": 2.0,
+          "unit_price": 245.0,
+          "amount": 490.0
+        },
+        {
+          "description": "A4 Copy Paper Case",
+          "quantity": 5.0,
+          "unit_price": 32.0,
+          "amount": 160.0
+        },
+        {
+          "description": "USB-C Docking Station",
+          "quantity": 3.0,
+          "unit_price": 95.0,
+          "amount": 285.0
+        }
+      ],
+      "subtotal": 935.0,
+      "tax": 74.8,
+      "total": 1009.8
+    }
+  },
+  {
+    "id": "07_quickship_logistics_line_err",
+    "filename": "07_quickship_logistics.pdf",
+    "format": "pdf",
+    "layout": "Freight & Logistics PDF (Deliberate Line-Item Math Error)",
+    "expected_valid": false,
+    "expected_needs_review": true,
+    "expected_error_codes": [
+      "LINE_ITEM_MATH_MISMATCH"
+    ],
+    "ground_truth": {
+      "vendor": "QuickShip Freight Solutions",
+      "invoice_number": "QSF-5021",
+      "date": "2026-11-19",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Pallet Freight Zone 4",
+          "quantity": 3.0,
+          "unit_price": 85.0,
+          "amount": 245.0
+        },
+        {
+          "description": "Fuel Surcharge",
+          "quantity": 1.0,
+          "unit_price": 42.0,
+          "amount": 42.0
+        },
+        {
+          "description": "Liftgate Delivery",
+          "quantity": 1.0,
+          "unit_price": 65.0,
+          "amount": 65.0
+        }
+      ],
+      "subtotal": 352.0,
+      "tax": 28.16,
+      "total": 380.16
+    }
+  },
+  {
+    "id": "08_greenleaf_hardware",
+    "filename": "08_greenleaf_hardware.txt",
+    "format": "text",
+    "layout": "Inline @ Multiplication Memo",
+    "expected_valid": true,
+    "expected_needs_review": false,
+    "expected_error_codes": [],
+    "ground_truth": {
+      "vendor": "Greenleaf Hardware Co.",
+      "invoice_number": "GH-9902",
+      "date": "2026-11-22",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Steel Mounting Bracket",
+          "quantity": 2.0,
+          "unit_price": 14.5,
+          "amount": 29.0
+        },
+        {
+          "description": "Heavy Duty Caster",
+          "quantity": 4.0,
+          "unit_price": 18.0,
+          "amount": 72.0
+        },
+        {
+          "description": "Torque Wrench Kit",
+          "quantity": 1.0,
+          "unit_price": 64.0,
+          "amount": 64.0
+        }
+      ],
+      "subtotal": null,
+      "tax": 13.2,
+      "total": 178.2
+    }
+  },
+  {
+    "id": "09_london_design_studio",
+    "filename": "09_london_design_studio.pdf",
+    "format": "pdf",
+    "layout": "UK Agency GBP Invoice PDF",
+    "expected_valid": true,
+    "expected_needs_review": false,
+    "expected_error_codes": [],
+    "ground_truth": {
+      "vendor": "Thames Design Studio Ltd",
+      "invoice_number": "TDS-1044",
+      "date": "2026-10-15",
+      "currency": "GBP",
+      "line_items": [
+        {
+          "description": "Brand Identity Refresh",
+          "quantity": 1.0,
+          "unit_price": 1200.0,
+          "amount": 1200.0
+        },
+        {
+          "description": "Iconography Package",
+          "quantity": 1.0,
+          "unit_price": 350.0,
+          "amount": 350.0
+        }
+      ],
+      "subtotal": 1550.0,
+      "tax": 310.0,
+      "total": 1860.0
+    }
+  },
+  {
+    "id": "10_civic_utilities_bill",
+    "filename": "10_civic_utilities_bill.png",
+    "format": "image",
+    "layout": "Municipal Utility Statement PNG",
+    "expected_valid": true,
+    "expected_needs_review": false,
+    "expected_error_codes": [],
+    "ground_truth": {
+      "vendor": "Civic Water & Power Authority",
+      "invoice_number": "CWP-66208",
+      "date": "2026-11-30",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Base Service Connection",
+          "quantity": null,
+          "unit_price": null,
+          "amount": 28.0
+        },
+        {
+          "description": "Water Usage",
+          "quantity": 14.0,
+          "unit_price": 3.2,
+          "amount": 44.8
+        },
+        {
+          "description": "Stormwater Maintenance",
+          "quantity": null,
+          "unit_price": null,
+          "amount": 12.5
+        }
+      ],
+      "subtotal": 85.3,
+      "tax": 4.27,
+      "total": 89.57
+    }
+  },
+  {
+    "id": "11_summit_catering_mismatch",
+    "filename": "11_summit_catering_mismatch.png",
+    "format": "image",
+    "layout": "Event Catering PNG (Deliberate Total Mismatch)",
+    "expected_valid": false,
+    "expected_needs_review": true,
+    "expected_error_codes": [
+      "TOTAL_MISMATCH"
+    ],
+    "ground_truth": {
+      "vendor": "Summit Event Catering",
+      "invoice_number": "SEC-218",
+      "date": "2026-12-01",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Executive Lunch Boxes x 20",
+          "quantity": 20.0,
+          "unit_price": null,
+          "amount": 320.0
+        },
+        {
+          "description": "Artisan Beverage Service",
+          "quantity": null,
+          "unit_price": null,
+          "amount": 100.0
+        }
+      ],
+      "subtotal": null,
+      "tax": 33.6,
+      "total": 463.6
+    }
+  },
+  {
+    "id": "12_indotech_software_inr",
+    "filename": "12_indotech_software_inr.txt",
+    "format": "text",
+    "layout": "Indian GST Software Services INR Invoice",
+    "expected_valid": true,
+    "expected_needs_review": false,
+    "expected_error_codes": [],
+    "ground_truth": {
+      "vendor": "IndoTech Systems Pvt Ltd",
+      "invoice_number": "IND-2026-411",
+      "date": "2026-11-25",
+      "currency": "INR",
+      "line_items": [
+        {
+          "description": "API Integration Sprint",
+          "quantity": 1.0,
+          "unit_price": 15000.0,
+          "amount": 15000.0
+        },
+        {
+          "description": "QA Automation Suite",
+          "quantity": 1.0,
+          "unit_price": 5000.0,
+          "amount": 5000.0
+        }
+      ],
+      "subtotal": 20000.0,
+      "tax": 3600.0,
+      "total": 23600.0
+    }
+  },
+  {
+    "id": "13_artisan_print_missing_fields",
+    "filename": "13_artisan_print_missing_fields.txt",
+    "format": "text",
+    "layout": "Unstructured Email Paste (Missing Invoice # & Invalid Date)",
+    "expected_valid": true,
+    "expected_needs_review": true,
+    "expected_error_codes": [
+      "MISSING_REQUIRED_FIELD",
+      "INVALID_DATE_FORMAT"
+    ],
+    "ground_truth": {
+      "vendor": "Artisan Print Works",
+      "invoice_number": null,
+      "date": "Nov 2026",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Vinyl Banner Printing x 3",
+          "quantity": 3.0,
+          "unit_price": null,
+          "amount": 135.0
+        },
+        {
+          "description": "Foam Board Mounting x 5",
+          "quantity": 5.0,
+          "unit_price": null,
+          "amount": 75.0
+        }
+      ],
+      "subtotal": null,
+      "tax": 16.8,
+      "total": 226.8
+    }
+  },
+  {
+    "id": "14_velox_auto_repair",
+    "filename": "14_velox_auto_repair.pdf",
+    "format": "pdf",
+    "layout": "Automotive Service & Parts PDF",
+    "expected_valid": true,
+    "expected_needs_review": false,
+    "expected_error_codes": [],
+    "ground_truth": {
+      "vendor": "Velox Fleet Maintenance",
+      "invoice_number": "VLX-772",
+      "date": "2026-11-15",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Diagnostic Labor",
+          "quantity": 3.0,
+          "unit_price": 110.0,
+          "amount": 330.0
+        },
+        {
+          "description": "Ceramic Brake Pad Set x 2",
+          "quantity": 2.0,
+          "unit_price": null,
+          "amount": 140.0
+        },
+        {
+          "description": "Shop Supplies",
+          "quantity": null,
+          "unit_price": null,
+          "amount": 18.0
+        }
+      ],
+      "subtotal": 488.0,
+      "tax": 39.04,
+      "total": 527.04
+    }
+  },
+  {
+    "id": "15_coastal_medical_mismatch",
+    "filename": "15_coastal_medical_mismatch.png",
+    "format": "image",
+    "layout": "Medical Lab Supply PNG (Deliberate Overcharge Mismatch)",
+    "expected_valid": false,
+    "expected_needs_review": true,
+    "expected_error_codes": [
+      "TOTAL_MISMATCH"
+    ],
+    "ground_truth": {
+      "vendor": "Coastal Diagnostics Lab",
+      "invoice_number": "CDL-9045",
+      "date": "2026-12-05",
+      "currency": "USD",
+      "line_items": [
+        {
+          "description": "Sterile Swab Box",
+          "quantity": 4.0,
+          "unit_price": 45.0,
+          "amount": 180.0
+        },
+        {
+          "description": "Reagent Vial Pack",
+          "quantity": 2.0,
+          "unit_price": 65.0,
+          "amount": 130.0
+        }
+      ],
+      "subtotal": null,
+      "tax": 0.0,
+      "total": 325.0
+    }
+  }
+]

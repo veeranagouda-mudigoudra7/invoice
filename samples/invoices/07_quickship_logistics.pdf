@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Length 499 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+15 TL
+(QuickShip Freight Solutions) Tj
+T* (Inv #: QSF-5021) Tj
+T* (Issued: 2026-11-19) Tj
+T* () Tj
+T* (Pallet Freight Zone 4        3     85.00      245.00) Tj
+T* (Fuel Surcharge               1     42.00       42.00) Tj
+T* (Liftgate Delivery            1     65.00       65.00) Tj
+T* () Tj
+T* (Subtotal                                      352.00) Tj
+T* (Tax                                            28.16) Tj
+T* (Balance Due                                   380.16) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+859
+%%EOF
